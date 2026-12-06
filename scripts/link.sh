@@ -32,17 +32,20 @@ linked_files=(
   .config/xremap/scripts/clone-from-github.sh
 )
 
-backup_path=$XDG_CACHE_HOME/dotfiles/$(date "+%Y%m%d-%H%M%S")
-
-mkdir -p $backup_path
+backup_path=
 
 for file in "${linked_files[@]}"; do
-  if [ -f $HOME/$file ]; then
-    mkdir -p $backup_path/$(dirname $file)
-    cp $HOME/$file $backup_path/$file ||
-      echo "FAILURE 'cp $DOTFILES_ROOT/$file $backup_path/$file'"
+  if [ -L "$HOME/$file" ] && [ "$(readlink -- "$HOME/$file")" = "$DOTFILES_ROOT/$file" ]; then
+    continue
   fi
-  mkdir -p $HOME/$(dirname $file)
-  ln -snf $DOTFILES_ROOT/$file $HOME/$file ||
-    echo "FAILURE 'ln -snf $DOTFILES_ROOT/$file $HOME/$file'"
+  if [ -f "$HOME/$file" ]; then
+    if [ -z "$backup_path" ]; then
+      mkdir -p "$XDG_CACHE_HOME/dotfiles"
+      backup_path=$(mktemp -d "$XDG_CACHE_HOME/dotfiles/$(date '+%Y%m%d-%H%M%S').XXXXXX")
+    fi
+    mkdir -p "$backup_path/$(dirname "$file")"
+    cp "$HOME/$file" "$backup_path/$file"
+  fi
+  mkdir -p "$HOME/$(dirname "$file")"
+  ln -sfT "$DOTFILES_ROOT/$file" "$HOME/$file"
 done
