@@ -924,10 +924,35 @@ xnoremap  <C-X>  <Plug>(dps-dial-decrement)
 xmap g<C-A> g<Plug>(dps-dial-increment)
 xmap g<C-X> g<Plug>(dps-dial-decrement)
 
-nnoremap <leader>j <Plug>(edgemotion-j)
-nnoremap <leader>k <Plug>(edgemotion-k)
-xnoremap <leader>j <Plug>(edgemotion-j)
-xnoremap <leader>k <Plug>(edgemotion-k)
+function! s:MoveToColumnEdge(step) abort
+  if getcurpos()[4] > 100000
+    call winrestview({'curswant': len(getline('.')) - 1})
+  endif
+  let l:column = virtcol('.')
+  let l:before = printf('\%%<%dv', l:column + 1)
+  let l:after = printf('\%%>%dv', l:column)
+  " A single space between two nonblank characters belongs to the run.
+  let l:text = '^.\{-}\%(' . l:before . '\S' . l:after . '\|'
+        \ . '\S' . l:before . '\s' . l:after . '\S\)'
+  let l:start = line('.')
+  let l:next = l:start + a:step
+  let l:last = line('$')
+  let l:inside = getline(l:start) =~# l:text && getline(l:next) =~# l:text
+  while l:next >= 1 && l:next <= l:last
+    if (getline(l:next) =~# l:text) != l:inside
+      break
+    endif
+    let l:next += a:step
+  endwhile
+  let l:target = l:inside ? l:next - a:step : l:next
+  return l:target < 1 || l:target > l:last ? '' :
+        \ abs(l:target - l:start) . (a:step > 0 ? 'j' : 'k')
+endfunction
+
+nnoremap <silent><expr> <leader>j <SID>MoveToColumnEdge(1)
+nnoremap <silent><expr> <leader>k <SID>MoveToColumnEdge(-1)
+xnoremap <silent><expr> <leader>j <SID>MoveToColumnEdge(1)
+xnoremap <silent><expr> <leader>k <SID>MoveToColumnEdge(-1)
 
 " kensaku.vim/kensaku-search.vim
 cnoremap JJ <Plug>(kensaku-search-replace)<CR>
