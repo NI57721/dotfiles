@@ -183,7 +183,7 @@ set tabpagemax=255
 set whichwrap=b,s,h,l,<,>,[,]
 set number
 set list
-set listchars=tab:>-,extends:<,trail:-
+set listchars=tab:>-,extends:<,trail:-,leadmultispace:\|\ ,leadtab:\|\ 
 set hlsearch
 set incsearch
 set expandtab
