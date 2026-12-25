@@ -35,10 +35,6 @@ repo = 'mattn/emmet-vim'
 on_ft = ['html', 'xml', 'astro']
 
 [[plugins]]
-repo = 'chrisbra/matchit'
-on_event = ['CursorHold', 'InsertEnter']
-
-[[plugins]]
 repo = 'tpope/vim-endwise'
 on_event = ['CursorHold', 'InsertEnter']
 
