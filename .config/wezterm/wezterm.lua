@@ -111,5 +111,6 @@ return {
     {key='Enter',mods='ALT',action=wezterm.action.ActivateCopyMode},
     {key='?',mods='ALT|SHIFT',action=wezterm.action.ActivateCommandPalette},
     {key='m',mods='CTRL',action=wezterm.action.SendKey{key='Enter'}},
+    {key='[',mods='CTRL',action=wezterm.action.SendKey{key='Escape'}},
   },
 }
