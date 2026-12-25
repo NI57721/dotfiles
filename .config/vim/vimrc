@@ -513,6 +513,8 @@ function! s:on_lsp_buffer_enabled() abort
   nnoremap <buffer> ]g <plug>(lsp-next-diagnostic)
   nnoremap <buffer> K <plug>(lsp-hover)
   inoremap <expr> <CR> pumvisible() ? "\<C-Y>\<CR>" : "\<CR>"
+
+  let g:lsp_format_sync_timeout = 1000
 endfunction
 
 augroup lsp_install
