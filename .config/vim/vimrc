@@ -1034,9 +1034,8 @@ function OpenGitLogs(n = 100) abort
   set filetype=diff
   call append(0, split(logs, "\n"))
 endfunction
-nnoremap gr <Cmd>call OpenGitLogs()<CR>
+nnoremap gr <Cmd>call OpenGitLogs(10000)<CR>
 
 if filereadable(expand('$XDG_CONFIG_HOME/vim/vimrc.local'))
   source $XDG_CONFIG_HOME/vim/vimrc.local
 endif
-
