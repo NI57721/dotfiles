@@ -8,25 +8,8 @@ depends = 'vim-lsp'
 on_event = ['CursorHold', 'CmdlineEnter']
 
 [[plugins]]
-repo = 'mattn/vim-lsp-icons'
-depends = 'vim-lsp'
-on_event = ['CursorHold', 'CmdlineEnter']
-
-[[plugins]]
 repo = 'Shougo/vinarise'
 on_cmd = 'Vinarise'
-
-[[plugins]]
-repo = 'dag/vim-fish'
-on_ft = 'fish'
-
-[[plugins]]
-repo = 'vim-ruby/vim-ruby'
-on_ft = ['eruby', 'ruby']
-
-[[plugins]]
-repo = 'tpope/vim-rails'
-on_ft = ['eruby', 'ruby']
 
 [[plugins]]
 repo = 'junegunn/fzf'
