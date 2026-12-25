@@ -99,15 +99,7 @@ call ddc#custom#patch_global(#{
   \     buffer: #{
   \       requireSameFiletype: v:false,
   \       limitBytes: 5000000,
-  \       fromAltBuf: v:true,
   \       forceCollect: v:true,
-  \     },
-  \     vim-lsp: #{
-  \       snippetEngine: denops#callback#register({
-  \             body -> vsnip#anonymous(body)
-  \       }),
-  \       enableResolveItem: v:true,
-  \       enableAdditionalTextEdit: v:true,
   \     },
   \     dictionary: #{
   \       paths: ['/usr/share/dict/words'],
@@ -523,15 +515,10 @@ augroup lsp_install
 augroup END
 
 command! LspDebug let lsp_log_verbose=1 | let lsp_log_file = expand('$HOME/lsp.log')
-let g:lsp_diagnostics_enabled = 1
 let g:lsp_diagnostics_virtual_text_enabled = v:false
 let g:lsp_diagnostics_echo_cursor = 1
-let g:lsp_text_edit_enabled = 1
 let g:lsp_settings_filetype_ruby = 'solargraph'
 
-
-" Display results on the upper side with denite
-let g:fzf_layout = #{up: '~40%'}
 
 " Search tags with <C-]>
 nnoremap <silent> <C-]> <Cmd>call fzf#vim#tags(expand('<cword>'))<CR>
