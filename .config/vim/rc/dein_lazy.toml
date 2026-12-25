@@ -49,7 +49,7 @@ depends = 'vim-vsnip'
 
 [[plugins]]
 repo = 'mattn/emmet-vim'
-on_ft = ['html', 'xml']
+on_ft = ['html', 'xml', 'astro']
 
 [[plugins]]
 repo = 'chrisbra/matchit'
